@@ -26,7 +26,7 @@ window.IFSOFT_PROBLEMAS = [
     titulo: "Não gerar base de cálculo",
     modulo: "Cadastros",
     versao: "",
-    status: "relatado",
+    status: "resolvido",
     prioridade: "normal",
     ambiente: "nao-aplica",
     responsavel: "",
@@ -40,7 +40,7 @@ window.IFSOFT_PROBLEMAS = [
     imagensParecer: [],
     imagensSolucao: [],
     criadoEm: "2026-10-05T16:41:58.000Z",
-    atualizadoEm: "2026-10-07T18:40:44.000Z"
+    atualizadoEm: "2026-12-21T17:41:41.900Z"
   },
   {
     id: "PRB-20261005-003",

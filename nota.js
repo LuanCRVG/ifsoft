@@ -23,7 +23,7 @@
     ["UF", note.uf],
     ["Data analisada", formatDate(note.dataAnalise)],
     ["Homologação", createDeadline(note.prazoHomologacao)],
-    ["Produção", createDeadline(note.prazoProducao, true)]
+    ["Produção", createDeadline(note.prazoProducao, true, note.entregue === true)]
   ];
   metadata.forEach(([label, value]) => {
     const item = createElement("div");

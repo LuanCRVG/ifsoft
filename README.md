@@ -74,6 +74,7 @@ Cada registro segue este formato:
   linkAcbr: "https://link-do-topico-acbr",
   vigente: true,
   urgente: false,
+  entregue: false,
   dataAnalise: "2026-05-21",
   prazoHomologacao: "2026-07-01",
   prazoProducao: "2026-09-01"
@@ -93,6 +94,8 @@ Os documentos fiscais são **NF-e**, **NFC-e**, **NFS-e** e **MDF-e**. Para uma 
 ## Notas urgentes
 
 O campo `urgente: true` marca a nota como urgente manualmente. Use `urgente: false` para deixar a prioridade sob a regra automática.
+
+Quando a adequação estiver concluída, use `entregue: true` no registro da nota e deixe `urgente: false`. O site mostra **Entregue** em verde na listagem e nos detalhes, mantendo a data oficial de produção. Uma nota entregue deixa de contar como urgente e de aparecer nos próximos prazos, mas continua na lista e pode permanecer vigente. Para reabrir a entrega, use `entregue: false`. Não informar esse campo equivale a `false`.
 
 Uma nota vigente é considerada urgente automaticamente quando o prazo de **produção** é hoje ou está nos próximos 30 dias. Prazos vencidos não geram urgência automática; uma marcação manual permanece ativa até você alterar o campo. O período pode ser alterado em `PRAZO_URGENTE_DIAS`, no início do `script.js`.
 

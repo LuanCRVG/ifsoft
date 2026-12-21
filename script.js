@@ -24,7 +24,8 @@ const notasTecnicas = [
     link: "documentos/nt-2026-010-v1.00-danfe-rtc.pdf",
     linkAcbr: "https://www.projetoacbr.com.br/forum/topic/95131-publicado-leiaute-do-danfe-com-os-campos-da-reforma-tribut%C3%A1ria/",
     vigente: true,
-    urgente: true,
+    urgente: false,
+    entregue: true,
     dataAnalise: "2026-10-01",
     prazoHomologacao: "",
     prazoProducao: "2026-12-01"
@@ -189,6 +190,7 @@ function getDaysUntil(dateString) {
 }
 
 function isUrgent(note) {
+  if (note.entregue === true) return false;
   if (note.urgente === true) return true;
   const days = getDaysUntil(note.prazoProducao);
   return note.vigente && days !== null && days >= 0 && days <= PRAZO_URGENTE_DIAS;
@@ -256,6 +258,11 @@ function createBadge(label, className, iconName) {
 }
 
 function createUrgencyBadge(note) {
+  if (note.entregue === true) {
+    const badge = createBadge("Entregue", "badge-delivered", "circle-check");
+    badge.title = "Adequação concluída pela equipe";
+    return badge;
+  }
   const urgent = isUrgent(note);
   const badge = createBadge(urgent ? "Urgente" : "Rotina", urgent ? "badge-danger" : "badge-neutral", urgent ? "alarm-clock" : null);
   if (urgent) {
@@ -316,11 +323,14 @@ function createLink(note) {
   return links;
 }
 
-function createDeadline(dateString, production = false) {
-  const status = getDeadlineStatus(dateString);
+function createDeadline(dateString, production = false, delivered = false) {
+  const status = delivered
+    ? { label: "Entregue", className: "badge-delivered" }
+    : getDeadlineStatus(dateString);
   const wrapper = createElement("div", production ? "deadline production-deadline" : "deadline");
+  wrapper.classList.toggle("is-delivered", delivered);
   wrapper.appendChild(createElement("span", "date-text", formatDate(dateString)));
-  wrapper.appendChild(createBadge(status.label, status.className));
+  wrapper.appendChild(createBadge(status.label, status.className, delivered ? "circle-check" : null));
   return wrapper;
 }
 
@@ -332,6 +342,7 @@ function noteMatchesSearch(note) {
     note.uf,
     note.vigente ? "sim vigente" : "nao não",
     isUrgent(note) ? "urgente" : "rotina",
+    note.entregue === true ? "entregue concluído" : "",
     formatDate(note.dataAnalise),
     formatDate(note.prazoHomologacao),
     formatDate(note.prazoProducao),
@@ -382,6 +393,7 @@ function renderTable(notes) {
   notes.forEach((note) => {
     const row = document.createElement("tr");
     row.classList.toggle("urgent-row", isUrgent(note));
+    row.classList.toggle("delivered-row", note.entregue === true);
     const cells = [
       createElement("td"),
       createElement("td"),
@@ -400,7 +412,7 @@ function renderTable(notes) {
     cells[2].appendChild(createUrgencyBadge(note));
     cells[3].appendChild(createBadge(note.vigente ? "Sim" : "Não", note.vigente ? "badge-success" : "badge-neutral", note.vigente ? "circle-check" : null));
     cells[4].appendChild(createDeadline(note.prazoHomologacao));
-    cells[5].appendChild(createDeadline(note.prazoProducao, true));
+    cells[5].appendChild(createDeadline(note.prazoProducao, true, note.entregue === true));
     cells[7].appendChild(createElement("p", "note-summary", getNoteSummary(note)));
     cells[8].appendChild(createLink(note));
     cells.forEach((cell) => row.appendChild(cell));
@@ -427,6 +439,7 @@ function renderCards(notes) {
 
   notes.forEach((note) => {
     const card = createElement("article", isUrgent(note) ? "note-card is-urgent" : "note-card");
+    card.classList.toggle("is-delivered", note.entregue === true);
     const title = createElement("h3");
     const titleLink = createNoteTitleLink(note);
     title.appendChild(titleLink);
@@ -439,7 +452,7 @@ function renderCards(notes) {
     card.appendChild(title);
     card.appendChild(meta);
     addInfoItem(infoGrid, "Prazo homologação", createDeadline(note.prazoHomologacao));
-    addInfoItem(infoGrid, "Prazo produção", createDeadline(note.prazoProducao, true));
+    addInfoItem(infoGrid, "Prazo produção", createDeadline(note.prazoProducao, true, note.entregue === true));
     card.appendChild(infoGrid);
     const observations = createElement("div", "card-observations");
     addInfoItem(observations, "Observação", createElement("p", "note-summary", getNoteSummary(note)));
@@ -480,7 +493,7 @@ function updateSummary(notes) {
   elements.vigenteCount.textContent = String(notasTecnicas.filter((note) => note.vigente).length);
   elements.urgenteCount.textContent = String(notasTecnicas.filter(isUrgent).length);
   elements.visibleCount.textContent = String(notes.length);
-  const activeNotes = notasTecnicas.filter((note) => note.vigente);
+  const activeNotes = notasTecnicas.filter((note) => note.vigente && note.entregue !== true);
   elements.nextHomologacao.textContent = getNextDate(activeNotes, "prazoHomologacao");
   elements.nextProducao.textContent = getNextDate(activeNotes, "prazoProducao");
   elements.resultSummary.textContent = `${notes.length} registro${notes.length === 1 ? "" : "s"} encontrado${notes.length === 1 ? "" : "s"}`;

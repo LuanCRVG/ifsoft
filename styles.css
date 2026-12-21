@@ -129,10 +129,15 @@ tbody tr.urgent-row td:first-child { border-left: 3px solid #d54959; padding-lef
 .badge-info { background: #edf0f5; color: #677386; }
 .badge-warning { background: var(--amber-soft); color: var(--amber); }
 .badge-neutral { color: #586477; background: #f0f2f5; }
+.badge-delivered { color: var(--theme-success, #187668); background: var(--theme-success-soft, #e5f4ee); }
+tbody tr.delivered-row td:first-child { border-left: 3px solid var(--theme-success, #187668); padding-left: 11px; }
+.delivered-row .note-title-link, .note-card.is-delivered .note-title-link { color: var(--theme-success, #187668); }
+.note-card.is-delivered { border-left: 3px solid var(--theme-success, #187668); padding-left: 14px; }
 .deadline { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .date-text { color: #465065; font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .production-deadline .date-text { padding: 3px 6px; border-radius: 4px; background: var(--brand-soft); color: #1f56b0; font-weight: 700; }
 .urgent-row .production-deadline .date-text, .note-card.is-urgent .production-deadline .date-text { background: var(--danger-soft); color: var(--danger); }
+.production-deadline.is-delivered .date-text { background: var(--theme-success-soft, #e5f4ee); color: var(--theme-success, #187668); }
 .link-button { display: inline-flex; align-items: center; gap: 6px; min-height: 29px; max-width: 100%; color: var(--brand); font-size: 11px; font-weight: 600; text-decoration: none; }
 .link-button svg { width: 13px; height: 13px; }
 .link-button:hover { text-decoration: underline; }

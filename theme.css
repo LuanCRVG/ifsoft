@@ -62,6 +62,7 @@
 :root[data-theme="dark"] :is(.count-badge, .tab-count, .badge-info, .badge-neutral, .problem-priority-normal, .problem-status-relatado) { background: var(--theme-raised); color: var(--muted); }
 :root[data-theme="dark"] :is(.badge-success, .is-active .tab-count, .production-deadline .date-text, .problem-status-analise, .problem-feedback, .technical-narrative h4, .technical-field > span, .problem-metric.is-active, .portal-tab.is-active) { color: var(--brand); }
 :root[data-theme="dark"] .is-active .tab-count { background: var(--brand-soft); }
+:root[data-theme="dark"] .production-deadline.is-delivered .date-text { background: var(--theme-success-soft); color: var(--theme-success); }
 :root[data-theme="dark"] :is(.urgent-row .production-deadline .date-text, .reported-narrative h4, .reported-field > span, .problem-feedback.is-error) { color: var(--danger); }
 :root[data-theme="dark"] .problem-metric.metric-urgent.is-active { background: var(--danger-soft); color: var(--danger); }
 :root[data-theme="dark"] :is(.metric-urgent strong, .metric-urgent svg) { color: var(--danger); }
