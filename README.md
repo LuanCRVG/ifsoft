@@ -89,6 +89,8 @@ A busca principal continua consultando todas as observações, mesmo as que est�
 
 Se os prazos não tiverem sido publicados, use `prazoHomologacao: ""` e/ou `prazoProducao: ""` para deixar os campos sem data. Não use datas de publicação ou regras específicas como substitutas do cronograma geral. `linkAcbr` é opcional. O campo `vigente` identifica a versão de referência da NT; o prazo de produção é informado separadamente.
 
+Quando a publicação trouxer somente mês ou um prazo textual, deixe `prazoProducao: ""` e acrescente, por exemplo, `prazoProducaoTexto: "Até 01/2027"`. O texto aparece na tabela, no cartão e nos detalhes com a indicação **Sem dia definido**, sem inventar uma data para ordenação, urgência automática ou próximos prazos. Explique nas observações eventuais diferenças entre o cronograma da NT e a aplicação no componente. `linkComparativo` é opcional e exibe um link separado para o material explicativo da equipe; mantenha `link` apontando para a NT.
+
 Os documentos fiscais são **NF-e**, **NFC-e**, **NFS-e** e **MDF-e**. Para uma nota de um único documento, use, por exemplo, `documento: "NFS-e"`. Para uma nota que se aplica a mais de um, use `documento: ["NF-e", "NFC-e"]`. A nota será encontrada nos filtros de ambos os documentos, sem duplicar o total de registros.
 
 ## Notas urgentes

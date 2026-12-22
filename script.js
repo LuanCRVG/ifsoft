@@ -3,6 +3,33 @@ const DOCUMENTOS_FISCAIS = ["NF-e", "NFC-e", "NFS-e", "MDF-e"];
 
 const notasTecnicas = [
   {
+    id: "nt-2026-010-v1-10",
+    descricao: "NT 2026.010 v1.10 - DANFE Reforma Tributária",
+    resumo: "Regras transitórias dos valores comerciais no DANFE. Conferir preços, total da nota e aplicação por ambiente e data no ACBr.",
+    tipo: "Nota técnica · NF-e modelo 55",
+    documento: "NF-e",
+    uf: "Todos",
+    observacoes: [
+      "Escopo: publicada em 07/12/2026, a v1.10 complementa a estrutura da v1.00 com regras de impressão dos valores comerciais no DANFE da NF-e modelo 55. A v1.00 permanece no histórico como entregue; esta nova adequação ainda não foi marcada como entregue.",
+      "Cronograma da NT: produção indicada como até 01/2027, sem dia definido e sem data de homologação. Esse texto foi preservado na tabela, sem transformá-lo em 01/01/2027 ou 31/01/2027.",
+      "Aplicação no ACBr: na consulta de 22/12/2026, o mantenedor informa a regra comercial em homologação e, em produção, para notas emitidas a partir de 01/03/2027. Antes desse marco, o componente imprime os valores do XML. A data se refere à emissão, não à reimpressão. A orientação do componente e o cronograma original da NT são registros distintos; a postagem do fórum não substitui a norma oficial.",
+      "Valores comerciais: conferir preço unitário, quantidade × preço, frete, seguro, descontos e outras despesas. O total deve refletir o valor efetivamente cobrado; quando vNFTot estiver informado, o total impresso deve coincidir com ele. Evitar somar IBS/CBS/IS novamente quando já compõem o preço. A exceção transitória não permite alterar bases, alíquotas ou valores fiscais do XML para igualá-los ao PDF.",
+      "Detalhamento dos tributos: observar as representações Ad Valorem e Ad Rem na monofasia e no Imposto Seletivo, conforme o XML; alíquota por unidade não deve aparecer como percentual. A atualização do relatório não cria, por si só, novos campos ou rejeições de autorização no XML.",
+      "Disponibilidade no ACBr: o tópico lista Fortes Reports / ACBrNFeDANFeRL na revisão 49864, FPDF / ACBrNFeDANFeFPDF na 49874 e Fast Reports / ACBrNFeDANFeFR na 49895. Atualizar o conjunto de fontes e dependências, reinstalar e recompilar. No modelo 55, configurar LeiauteDANFE = ldReformaTributaria; sem isso, pode continuar saindo o DANFE clássico.",
+      "Conferência antes da entrega: testar impressão e PDF em homologação com tributos incluídos no preço e acrescidos a ele, descontos, frete e arredondamentos. Conferir notas de produção emitidas antes e a partir de 01/03/2027. Os exemplos e percentuais do comparativo são didáticos, sem validade fiscal; o PDF é material explicativo da equipe, separado da NT oficial."
+    ],
+    link: "https://www.nfe.fazenda.gov.br/portal/exibirArquivo.aspx?AspxAutoDetectCookieSupport=1&conteudo=bKlqICSxX2g%3D",
+    linkAcbr: "https://www.projetoacbr.com.br/forum/topic/96798-danfe-nf-e-55-adequado-%C3%A0-nt-2026010-v110-sendo-implementado-nas-solu%C3%A7%C3%B5es-acbr/",
+    linkComparativo: "documentos/danfe-nt-2026-010-comparativo-v1-00-v1-10.pdf",
+    vigente: true,
+    urgente: false,
+    entregue: false,
+    dataAnalise: "2026-12-22",
+    prazoHomologacao: "",
+    prazoProducao: "",
+    prazoProducaoTexto: "Até 01/2027"
+  },
+  {
     id: "nt-2026-010-v1-00",
     descricao: "NT 2026.010 v1.00 - DANFE Reforma Tributária",
     resumo: "Novo leiaute do DANFE com os campos de IBS, CBS e IS. Revisar impressão, PDF e campos opcionais.",
@@ -23,7 +50,7 @@ const notasTecnicas = [
     ],
     link: "documentos/nt-2026-010-v1.00-danfe-rtc.pdf",
     linkAcbr: "https://www.projetoacbr.com.br/forum/topic/95131-publicado-leiaute-do-danfe-com-os-campos-da-reforma-tribut%C3%A1ria/",
-    vigente: true,
+    vigente: false,
     urgente: false,
     entregue: true,
     dataAnalise: "2026-10-01",
@@ -304,7 +331,8 @@ function bindNoteContainer(container, titleLink) {
 function createLink(note) {
   const sources = [
     { href: note.link, label: "Abrir NT", icon: "file-text" },
-    { href: note.linkAcbr, label: "ACBr", icon: "external-link" }
+    { href: note.linkAcbr, label: "ACBr", icon: "external-link" },
+    { href: note.linkComparativo, label: "Comparativo", icon: "book-open" }
   ].filter((source) => source.href);
   if (!sources.length) {
     return createElement("span", "link-muted", "Sem link");
@@ -323,13 +351,15 @@ function createLink(note) {
   return links;
 }
 
-function createDeadline(dateString, production = false, delivered = false) {
+function createDeadline(dateString, production = false, delivered = false, dateLabel = "") {
   const status = delivered
     ? { label: "Entregue", className: "badge-delivered" }
-    : getDeadlineStatus(dateString);
+    : !dateString && dateLabel
+      ? { label: "Sem dia definido", className: "badge-info" }
+      : getDeadlineStatus(dateString);
   const wrapper = createElement("div", production ? "deadline production-deadline" : "deadline");
   wrapper.classList.toggle("is-delivered", delivered);
-  wrapper.appendChild(createElement("span", "date-text", formatDate(dateString)));
+  wrapper.appendChild(createElement("span", "date-text", dateLabel || formatDate(dateString)));
   wrapper.appendChild(createBadge(status.label, status.className, delivered ? "circle-check" : null));
   return wrapper;
 }
@@ -346,6 +376,7 @@ function noteMatchesSearch(note) {
     formatDate(note.dataAnalise),
     formatDate(note.prazoHomologacao),
     formatDate(note.prazoProducao),
+    note.prazoProducaoTexto || "",
     ...note.observacoes
   ].join(" ");
 
@@ -412,7 +443,7 @@ function renderTable(notes) {
     cells[2].appendChild(createUrgencyBadge(note));
     cells[3].appendChild(createBadge(note.vigente ? "Sim" : "Não", note.vigente ? "badge-success" : "badge-neutral", note.vigente ? "circle-check" : null));
     cells[4].appendChild(createDeadline(note.prazoHomologacao));
-    cells[5].appendChild(createDeadline(note.prazoProducao, true, note.entregue === true));
+    cells[5].appendChild(createDeadline(note.prazoProducao, true, note.entregue === true, note.prazoProducaoTexto));
     cells[7].appendChild(createElement("p", "note-summary", getNoteSummary(note)));
     cells[8].appendChild(createLink(note));
     cells.forEach((cell) => row.appendChild(cell));
@@ -452,7 +483,7 @@ function renderCards(notes) {
     card.appendChild(title);
     card.appendChild(meta);
     addInfoItem(infoGrid, "Prazo homologação", createDeadline(note.prazoHomologacao));
-    addInfoItem(infoGrid, "Prazo produção", createDeadline(note.prazoProducao, true, note.entregue === true));
+    addInfoItem(infoGrid, "Prazo produção", createDeadline(note.prazoProducao, true, note.entregue === true, note.prazoProducaoTexto));
     card.appendChild(infoGrid);
     const observations = createElement("div", "card-observations");
     addInfoItem(observations, "Observação", createElement("p", "note-summary", getNoteSummary(note)));
