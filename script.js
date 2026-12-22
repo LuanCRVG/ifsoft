@@ -5,14 +5,14 @@ const notasTecnicas = [
   {
     id: "nt-2026-010-v1-10",
     descricao: "NT 2026.010 v1.10 - DANFE Reforma Tributária",
-    resumo: "Regras transitórias dos valores comerciais no DANFE. Conferir preços, total da nota e aplicação por ambiente e data no ACBr.",
+    resumo: "Produção em 01/03/2027. Adequar os valores comerciais e o total do DANFE, conforme a NT 2026.010 v1.10 e a orientação atual do ACBr.",
     tipo: "Nota técnica · NF-e modelo 55",
     documento: "NF-e",
     uf: "Todos",
     observacoes: [
       "Escopo: publicada em 07/12/2026, a v1.10 complementa a estrutura da v1.00 com regras de impressão dos valores comerciais no DANFE da NF-e modelo 55. A v1.00 permanece no histórico como entregue; esta nova adequação ainda não foi marcada como entregue.",
-      "Cronograma da NT: produção indicada como até 01/2027, sem dia definido e sem data de homologação. Esse texto foi preservado na tabela, sem transformá-lo em 01/01/2027 ou 31/01/2027.",
-      "Aplicação no ACBr: na consulta de 22/12/2026, o mantenedor informa a regra comercial em homologação e, em produção, para notas emitidas a partir de 01/03/2027. Antes desse marco, o componente imprime os valores do XML. A data se refere à emissão, não à reimpressão. A orientação do componente e o cronograma original da NT são registros distintos; a postagem do fórum não substitui a norma oficial.",
+      "Cronograma atualizado: produção em 01/03/2027 para notas emitidas a partir dessa data, conforme a orientação atual do ACBr para o DANFE RTC. A regra já pode ser testada em homologação. A referência até 01/2027 fica registrada apenas como cronograma originalmente publicado na NT.",
+      "Transição no ACBr: antes de 01/03/2027, o componente mantém em produção a impressão dos valores do XML. A aplicação da nova regra considera a data de emissão da nota, não a data de reimpressão. Consulta ao tópico do mantenedor em 22/12/2026; essa orientação sobre o componente não substitui a norma oficial.",
       "Valores comerciais: conferir preço unitário, quantidade × preço, frete, seguro, descontos e outras despesas. O total deve refletir o valor efetivamente cobrado; quando vNFTot estiver informado, o total impresso deve coincidir com ele. Evitar somar IBS/CBS/IS novamente quando já compõem o preço. A exceção transitória não permite alterar bases, alíquotas ou valores fiscais do XML para igualá-los ao PDF.",
       "Detalhamento dos tributos: observar as representações Ad Valorem e Ad Rem na monofasia e no Imposto Seletivo, conforme o XML; alíquota por unidade não deve aparecer como percentual. A atualização do relatório não cria, por si só, novos campos ou rejeições de autorização no XML.",
       "Disponibilidade no ACBr: o tópico lista Fortes Reports / ACBrNFeDANFeRL na revisão 49864, FPDF / ACBrNFeDANFeFPDF na 49874 e Fast Reports / ACBrNFeDANFeFR na 49895. Atualizar o conjunto de fontes e dependências, reinstalar e recompilar. No modelo 55, configurar LeiauteDANFE = ldReformaTributaria; sem isso, pode continuar saindo o DANFE clássico.",
@@ -26,8 +26,7 @@ const notasTecnicas = [
     entregue: false,
     dataAnalise: "2026-12-22",
     prazoHomologacao: "",
-    prazoProducao: "",
-    prazoProducaoTexto: "Até 01/2027"
+    prazoProducao: "2027-03-01"
   },
   {
     id: "nt-2026-010-v1-00",
