@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#1c2b40">
+  <meta name="description" content="Monitor de disponibilidade de NF-e e NFC-e por estado, com horário da consulta e identificação da fonte.">
+  <title>Monitor SEFAZ | LP Central técnica</title>
+  <script src="../theme.js?v=20261007-theme-1"></script>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../styles.css?v=20261221-entregue-1">
+  <link rel="stylesheet" href="../theme.css?v=20261221-entregue-1">
+  <link rel="stylesheet" href="monitor.css?v=20261222-1">
+  <script src="../vendor/lucide.min.js" defer></script>
+  <script src="model.js?v=20261222-1" defer></script>
+  <script src="data/status.js?v=20261222-1" defer></script>
+  <script src="monitor.js?v=20261222-1" defer></script>
+</head>
+<body>
+  <a class="monitor-skip" href="#monitor-main">Ir ao conteúdo</a>
+  <header class="site-header">
+    <div class="header-inner brand-row">
+      <a class="brand brand-home" href="../index.html#notas-tecnicas" aria-label="Voltar à Central técnica">
+        <span class="brand-symbol" aria-hidden="true"><img src="../favicon.svg" width="42" height="42" alt=""></span>
+        <span class="monitor-brand">LP <span>Central técnica</span></span>
+      </a>
+      <div class="header-actions">
+        <span class="header-label"><i data-lucide="radio-tower" aria-hidden="true"></i>Monitor SEFAZ</span>
+        <button type="button" class="icon-button theme-toggle" id="theme-toggle" aria-label="Ativar tema escuro" aria-pressed="false" hidden><span class="theme-icon-dark" aria-hidden="true"><i data-lucide="moon"></i></span><span class="theme-icon-light" aria-hidden="true"><i data-lucide="sun"></i></span></button>
+      </div>
+    </div>
+  </header>
+  <main class="page-shell monitor-shell" id="monitor-main">
+    <a class="monitor-back" href="../index.html#notas-tecnicas"><i data-lucide="arrow-left" aria-hidden="true"></i>Voltar à Central técnica</a>
+    <section class="monitor-hero" aria-labelledby="monitor-title">
+      <div><span class="monitor-eyebrow"><span class="monitor-live-dot" aria-hidden="true"></span>DISPONIBILIDADE DOS SERVIÇOS</span>
+        <h1 id="monitor-title">Monitor SEFAZ</h1>
+        <p>Acompanhe NF-e e NFC-e no seu estado.<br>Um lugar para conferir antes de investigar a emissão.</p>
+      </div>
+      <div class="monitor-hero-meta"><span class="monitor-environment"><i data-lucide="shield-check" aria-hidden="true"></i>Ambiente de produção</span><p>Consulta pública por UF<br><strong>27 estados · 2 documentos</strong></p></div>
+    </section>
+    <section class="monitor-controls" aria-label="Filtros do monitor">
+      <label class="field"><span>Estado</span><select id="monitor-uf"><option value="RJ">Rio de Janeiro (RJ)</option></select></label>
+      <fieldset class="monitor-models"><legend>Documento fiscal</legend><div><button type="button" data-model="ambos" aria-pressed="true">Ambos</button><button type="button" data-model="55" aria-pressed="false">NF-e</button><button type="button" data-model="65" aria-pressed="false">NFC-e</button></div></fieldset>
+      <button class="monitor-refresh" id="monitor-refresh" type="button"><i data-lucide="refresh-cw" aria-hidden="true"></i>Atualizar painel</button>
+    </section>
+    <div class="monitor-update-line"><p id="monitor-update" role="status" aria-live="polite">Carregando consultas…</p><span>Horários de Brasília</span></div>
+    <p class="monitor-notice" id="monitor-notice" role="status" hidden></p>
+    <section class="monitor-results" aria-labelledby="monitor-results-title">
+      <div class="monitor-section-title"><div><span class="monitor-eyebrow">ESTADO SELECIONADO</span><h2 id="monitor-results-title">Rio de Janeiro</h2></div><a id="monitor-source-link" href="https://sefaz.sonik.com.br/uf/RJ" target="_blank" rel="noopener noreferrer">Conferir na fonte<i data-lucide="external-link" aria-hidden="true"></i></a></div>
+      <div class="monitor-cards" id="monitor-cards"></div>
+      <div class="monitor-all-states" id="monitor-all-states" hidden></div>
+    </section>
+    <section class="monitor-guidance" aria-labelledby="monitor-guidance-title">
+      <div><i data-lucide="info" aria-hidden="true"></i><h2 id="monitor-guidance-title">Como interpretar o painel</h2></div>
+      <div class="monitor-legend"><p><span class="monitor-dot status-operacional"></span><strong>Operacional</strong>Resposta normal na consulta.</p><p><span class="monitor-dot status-lentidao"></span><strong>Lentidão</strong>Resposta acima do esperado.</p><p><span class="monitor-dot status-sem-resposta"></span><strong>Sem resposta</strong>Não confirma uma queda.</p><p><span class="monitor-dot status-indisponivel"></span><strong>Indisponível</strong>Queda informada pela fonte.</p></div>
+      <p>Dados do <a href="https://sefaz.sonik.com.br/" target="_blank" rel="noopener noreferrer">Monitor SEFAZ da Sonik Tecnologia</a>, uma fonte independente. Este painel não faz uma consulta direta à SEFAZ e não garante que uma nota será autorizada.</p>
+      <p>Coletas programadas a cada 10 minutos, sujeitas a atrasos do GitHub Actions. O botão atualiza os dados já publicados; consultas com mais de 20 minutos perdem a indicação de situação atual. Problemas na coleta aparecem como falta de informação, nunca como queda da SEFAZ.</p>
+      <a class="monitor-official" href="https://www.nfe.fazenda.gov.br/portal/disponibilidade.aspx" target="_blank" rel="noopener noreferrer">Consultar também o Portal Nacional da NF-e<i data-lucide="external-link" aria-hidden="true"></i></a>
+    </section>
+    <noscript><p>Ative o JavaScript para filtrar os estados. Você também pode <a href="https://sefaz.sonik.com.br/uf/RJ">consultar o monitor original</a>.</p></noscript>
+  </main>
+  <footer class="site-footer"><span>LP Central técnica</span><span>Monitor SEFAZ · NF-e e NFC-e</span><a href="../index.html#notas-tecnicas">Central técnica</a></footer>
+</body>
+</html>

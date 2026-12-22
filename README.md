@@ -1,5 +1,9 @@
 # LP - Central Técnica
 
+## Monitor SEFAZ
+
+O acesso **Monitor SEFAZ** oferece filtro por UF, NF-e/NFC-e, horários das consultas e avisos de lentidão ou dados antigos, nos temas claro e escuro. A coleta automática é preparada em `.github/workflows/monitor-sefaz.yml`, com dados em uma branch separada, sem alterar a publicação atual do Pages. Veja [ativação e manutenção](monitor-sefaz/README.md). É necessário enviar também os arquivos ocultos da pasta `.github` no commit.
+
 Site estático em HTML, CSS e JavaScript, com as abas **Notas técnicas**, **Briefing tecnológico**, **Download de Utilitários** e **CNAB Validator**, além de **Problemas no sistema** por acesso direto. Compatível com abertura local e GitHub Pages, sem servidor ou etapa de build.
 
 A identidade pública é **LP**, iniciais de Luan Paranhos. O endereço do repositório e do GitHub Pages permanece o mesmo. Os identificadores internos `IFSOFT_PROBLEMAS`, `IFSOFT_BRIEFING` e a chave de tema foram preservados por compatibilidade; não são nomes exibidos no site.
