@@ -9,10 +9,11 @@ on:
     paths:
       - 'tools/collect_sefaz.py'
       - 'tools/publish_sefaz.py'
-      - 'tests/test_sefaz_collector.py'
+      - 'tools/notify_sefaz.py'
+      - 'tests/test_sefaz_*.py'
       - '.github/workflows/monitor-sefaz.yml'
 
-# A escrita é limitada pelo publicador à branch monitor-sefaz-data.
+# A escrita do feed e do controle de alertas usa somente monitor-sefaz-data.
 # Não há push, build ou alteração dos arquivos do site na branch principal.
 permissions:
   contents: write
@@ -33,7 +34,7 @@ jobs:
         with:
           python-version: '3.13'
       - name: Validar o coletor
-        run: python -B -m unittest discover -s tests -p 'test_sefaz_collector.py'
+        run: python -B -m unittest discover -s tests -p 'test_sefaz_*.py'
       - name: Validar estados e filtros do painel
         run: node --test tests/sefaz-model.test.cjs tests/sefaz-interface.test.cjs
       - name: Consultar o painel público de NF-e e NFC-e
@@ -42,3 +43,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python -B tools/publish_sefaz.py "$RUNNER_TEMP/monitor-sefaz/status.json"
+      - name: Avisar por e-mail sobre lentidão ou indisponibilidade no RJ
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SEFAZ_GMAIL_ADDRESS: ${{ secrets.SEFAZ_GMAIL_ADDRESS }}
+          SEFAZ_GMAIL_APP_PASSWORD: ${{ secrets.SEFAZ_GMAIL_APP_PASSWORD }}
+        run: python -B tools/notify_sefaz.py "$RUNNER_TEMP/monitor-sefaz/status.json"
