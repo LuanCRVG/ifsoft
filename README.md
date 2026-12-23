@@ -83,6 +83,8 @@ Cada registro segue este formato:
 
 Use datas no formato `AAAA-MM-DD`. O site exibe automaticamente no formato brasileiro.
 
+Para homologação disponível imediatamente, use `prazoHomologacao: ""` e `prazoHomologacaoTexto: "Imediato"`. O site mostra **Imediato / Disponível** na tabela, no cartão e nos detalhes, sem inventar uma data. A ordenação de homologação e o indicador de próximos prazos também consideram essa indicação.
+
 `id` é um identificador único e estável para o link da nota; não mude o ID ao corrigir apenas o título ou o texto. `resumo` é a única observação exibida na listagem. A lista `observacoes` contém os textos completos, exibidos somente na página da nota. Tanto a lista quanto a página de detalhes usam o mesmo cadastro em `script.js`: não duplique os dados em `nota.js` ou no HTML. Para cadastros antigos sem `id` ou `resumo`, o site usa a descrição como identificador e a primeira observação como resumo.
 
 A busca principal continua consultando todas as observações, mesmo as que estão somente na página de detalhes. O sumário dessa página usa o assunto que precede `:` no começo de uma observação, quando houver; observações sem esse prefixo recebem um título genérico. O texto original permanece completo.

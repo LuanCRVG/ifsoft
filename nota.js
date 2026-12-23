@@ -22,7 +22,7 @@
     ["Documento fiscal", getNoteDocuments(note).join(" / ")],
     ["UF", note.uf],
     ["Data analisada", formatDate(note.dataAnalise)],
-    ["Homologação", createDeadline(note.prazoHomologacao)],
+    ["Homologação", createDeadline(note.prazoHomologacao, false, false, note.prazoHomologacaoTexto)],
     ["Produção", createDeadline(note.prazoProducao, true, note.entregue === true, note.prazoProducaoTexto)]
   ];
   metadata.forEach(([label, value]) => {

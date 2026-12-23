@@ -52,6 +52,7 @@ const notasTecnicas = [
     entregue: false,
     dataAnalise: "2026-12-22",
     prazoHomologacao: "",
+    prazoHomologacaoTexto: "Imediato",
     prazoProducao: "2027-03-01"
   },
   {
@@ -379,9 +380,11 @@ function createLink(note) {
 function createDeadline(dateString, production = false, delivered = false, dateLabel = "") {
   const status = delivered
     ? { label: "Entregue", className: "badge-delivered" }
-    : !dateString && dateLabel
-      ? { label: "Sem dia definido", className: "badge-info" }
-      : getDeadlineStatus(dateString);
+    : dateLabel === "Imediato"
+      ? { label: "Disponível", className: "badge-success" }
+      : !dateString && dateLabel
+        ? { label: "Sem dia definido", className: "badge-info" }
+        : getDeadlineStatus(dateString);
   const wrapper = createElement("div", production ? "deadline production-deadline" : "deadline");
   wrapper.classList.toggle("is-delivered", delivered);
   wrapper.appendChild(createElement("span", "date-text", dateLabel || formatDate(dateString)));
@@ -400,6 +403,7 @@ function noteMatchesSearch(note) {
     note.entregue === true ? "entregue concluído" : "",
     formatDate(note.dataAnalise),
     formatDate(note.prazoHomologacao),
+    note.prazoHomologacaoTexto || "",
     formatDate(note.prazoProducao),
     note.prazoProducaoTexto || "",
     ...note.observacoes
@@ -436,7 +440,8 @@ function getFilteredNotes() {
       }
 
       if (state.ordenacao === "homologacao-asc") {
-        return compareDates(a.prazoHomologacao, b.prazoHomologacao);
+        return Number(b.prazoHomologacaoTexto === "Imediato") - Number(a.prazoHomologacaoTexto === "Imediato") ||
+          compareDates(a.prazoHomologacao, b.prazoHomologacao);
       }
 
       return compareDates(a.dataAnalise, b.dataAnalise, true);
@@ -467,7 +472,7 @@ function renderTable(notes) {
     cells[1].append(...getNoteDocuments(note).map((documento) => createElement("span", "document-name", documento)), createElement("span", "document-uf", `UF: ${note.uf}`));
     cells[2].appendChild(createUrgencyBadge(note));
     cells[3].appendChild(createBadge(note.vigente ? "Sim" : "Não", note.vigente ? "badge-success" : "badge-neutral", note.vigente ? "circle-check" : null));
-    cells[4].appendChild(createDeadline(note.prazoHomologacao));
+    cells[4].appendChild(createDeadline(note.prazoHomologacao, false, false, note.prazoHomologacaoTexto));
     cells[5].appendChild(createDeadline(note.prazoProducao, true, note.entregue === true, note.prazoProducaoTexto));
     cells[7].appendChild(createElement("p", "note-summary", getNoteSummary(note)));
     cells[8].appendChild(createLink(note));
@@ -507,7 +512,7 @@ function renderCards(notes) {
     card.appendChild(topline);
     card.appendChild(title);
     card.appendChild(meta);
-    addInfoItem(infoGrid, "Prazo homologação", createDeadline(note.prazoHomologacao));
+    addInfoItem(infoGrid, "Prazo homologação", createDeadline(note.prazoHomologacao, false, false, note.prazoHomologacaoTexto));
     addInfoItem(infoGrid, "Prazo produção", createDeadline(note.prazoProducao, true, note.entregue === true, note.prazoProducaoTexto));
     card.appendChild(infoGrid);
     const observations = createElement("div", "card-observations");
@@ -522,6 +527,7 @@ function renderCards(notes) {
 }
 
 function getNextDate(notes, fieldName) {
+  if (notes.some((note) => note[`${fieldName}Texto`] === "Imediato")) return "Imediato";
   const today = new Date();
   today.setHours(0, 0, 0, 0);
 
