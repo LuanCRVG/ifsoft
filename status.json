@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-23T01:27:27.134835+00:00",
+  "generatedAt": "2026-12-23T07:46:46.748883+00:00",
   "sourceName": "Monitor SEFAZ · Sonik Tecnologia",
   "sourceUrl": "https://sefaz.sonik.com.br/",
   "errors": [],
@@ -11,7 +11,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:24:22-03:00",
+      "checkedAt": "2026-12-23T04:46:07-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -20,7 +20,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:09-03:00",
+      "checkedAt": "2026-12-23T04:44:24-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -29,7 +29,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "AM",
-      "checkedAt": "2026-12-22T22:25:38-03:00",
+      "checkedAt": "2026-12-23T04:45:59-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -38,7 +38,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:24:40-03:00",
+      "checkedAt": "2026-12-23T04:45:41-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -47,7 +47,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "BA",
-      "checkedAt": "2026-12-22T22:24:39-03:00",
+      "checkedAt": "2026-12-23T04:46:06-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -56,7 +56,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:38-03:00",
+      "checkedAt": "2026-12-23T04:46:04-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -65,7 +65,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:07-03:00",
+      "checkedAt": "2026-12-23T04:44:44-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -74,7 +74,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:01-03:00",
+      "checkedAt": "2026-12-23T04:45:50-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -83,7 +83,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "GO",
-      "checkedAt": "2026-12-22T22:24:08-03:00",
+      "checkedAt": "2026-12-23T04:46:13-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -92,7 +92,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVAN",
-      "checkedAt": "2026-12-22T22:26:35-03:00",
+      "checkedAt": "2026-12-23T04:45:32-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -101,7 +101,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "MG",
-      "checkedAt": "2026-12-22T22:24:20-03:00",
+      "checkedAt": "2026-12-23T04:43:57-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -110,7 +110,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "MS",
-      "checkedAt": "2026-12-22T22:27:00-03:00",
+      "checkedAt": "2026-12-23T04:43:59-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -119,7 +119,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "MT",
-      "checkedAt": "2026-12-22T22:24:34-03:00",
+      "checkedAt": "2026-12-23T04:45:32-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -128,7 +128,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:27:00-03:00",
+      "checkedAt": "2026-12-23T04:45:53-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -137,7 +137,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:13-03:00",
+      "checkedAt": "2026-12-23T04:43:30-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -146,7 +146,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "PE",
-      "checkedAt": "2026-12-22T22:24:48-03:00",
+      "checkedAt": "2026-12-23T04:43:53-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -155,7 +155,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:43-03:00",
+      "checkedAt": "2026-12-23T04:45:56-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -164,7 +164,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "PR",
-      "checkedAt": "2026-12-22T22:24:23-03:00",
+      "checkedAt": "2026-12-23T04:46:30-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -173,7 +173,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:24-03:00",
+      "checkedAt": "2026-12-23T04:46:05-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -182,7 +182,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:39-03:00",
+      "checkedAt": "2026-12-23T04:45:58-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -191,7 +191,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:42-03:00",
+      "checkedAt": "2026-12-23T04:45:11-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -200,7 +200,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:27:02-03:00",
+      "checkedAt": "2026-12-23T04:46:42-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -209,7 +209,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "RS",
-      "checkedAt": "2026-12-22T22:27:09-03:00",
+      "checkedAt": "2026-12-23T04:45:41-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -218,7 +218,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:33-03:00",
+      "checkedAt": "2026-12-23T04:44:21-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -227,7 +227,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:27:08-03:00",
+      "checkedAt": "2026-12-23T04:44:51-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -236,7 +236,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SP",
-      "checkedAt": "2026-12-22T22:24:49-03:00",
+      "checkedAt": "2026-12-23T04:46:19-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -245,7 +245,7 @@
       "model": "55",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:24:24-03:00",
+      "checkedAt": "2026-12-23T04:45:45-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -254,7 +254,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:24:55-03:00",
+      "checkedAt": "2026-12-23T04:43:54-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -263,7 +263,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:52-03:00",
+      "checkedAt": "2026-12-23T04:46:42-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -272,7 +272,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "AM",
-      "checkedAt": "2026-12-22T22:26:29-03:00",
+      "checkedAt": "2026-12-23T04:46:02-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -281,7 +281,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:42-03:00",
+      "checkedAt": "2026-12-23T04:43:58-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -290,7 +290,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:56-03:00",
+      "checkedAt": "2026-12-23T04:46:28-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -299,7 +299,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:36-03:00",
+      "checkedAt": "2026-12-23T04:44:33-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -308,7 +308,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:32-03:00",
+      "checkedAt": "2026-12-23T04:44:37-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -317,7 +317,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:04-03:00",
+      "checkedAt": "2026-12-23T04:45:42-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -326,7 +326,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "GO",
-      "checkedAt": "2026-12-22T22:27:02-03:00",
+      "checkedAt": "2026-12-23T04:45:17-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -335,7 +335,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:19-03:00",
+      "checkedAt": "2026-12-23T04:45:04-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -344,7 +344,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "MG",
-      "checkedAt": "2026-12-22T22:24:22-03:00",
+      "checkedAt": "2026-12-23T04:44:48-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -353,7 +353,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "MS",
-      "checkedAt": "2026-12-22T22:26:49-03:00",
+      "checkedAt": "2026-12-23T04:44:53-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -362,7 +362,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "MT",
-      "checkedAt": "2026-12-22T22:27:07-03:00",
+      "checkedAt": "2026-12-23T04:46:37-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -371,7 +371,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:05-03:00",
+      "checkedAt": "2026-12-23T04:44:26-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -380,7 +380,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:27:10-03:00",
+      "checkedAt": "2026-12-23T04:45:58-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -389,7 +389,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:04-03:00",
+      "checkedAt": "2026-12-23T04:44:51-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -398,7 +398,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:45-03:00",
+      "checkedAt": "2026-12-23T04:45:33-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -407,7 +407,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "PR",
-      "checkedAt": "2026-12-22T22:27:03-03:00",
+      "checkedAt": "2026-12-23T04:44:28-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -416,7 +416,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:24:43-03:00",
+      "checkedAt": "2026-12-23T04:46:39-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -425,7 +425,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:27:19-03:00",
+      "checkedAt": "2026-12-23T04:44:09-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -434,7 +434,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:52-03:00",
+      "checkedAt": "2026-12-23T04:44:59-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -443,7 +443,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:59-03:00",
+      "checkedAt": "2026-12-23T04:45:04-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -452,7 +452,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "RS",
-      "checkedAt": "2026-12-22T22:25:15-03:00",
+      "checkedAt": "2026-12-23T04:45:37-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -461,7 +461,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:25:07-03:00",
+      "checkedAt": "2026-12-23T04:44:13-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -470,7 +470,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:46-03:00",
+      "checkedAt": "2026-12-23T04:43:42-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -479,7 +479,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SP",
-      "checkedAt": "2026-12-22T22:25:40-03:00",
+      "checkedAt": "2026-12-23T04:45:15-03:00",
       "timeBasis": "consulta"
     },
     {
@@ -488,7 +488,7 @@
       "model": "65",
       "status": "operacional",
       "authorizer": "SVRS",
-      "checkedAt": "2026-12-22T22:26:39-03:00",
+      "checkedAt": "2026-12-23T04:45:50-03:00",
       "timeBasis": "consulta"
     }
   ]
