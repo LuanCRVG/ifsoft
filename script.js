@@ -3,6 +3,32 @@ const DOCUMENTOS_FISCAIS = ["NF-e", "NFC-e", "NFS-e", "MDF-e"];
 
 const notasTecnicas = [
   {
+    id: "nt-2026-013-v1-00",
+    descricao: "NT 2026.013 v1.00 - Imposto Seletivo na NF-e e NFC-e",
+    resumo: "Atualiza o grupo do IS no XML. Produção dos novos campos em 02/02/2027 e das validações em 15/03/2027.",
+    tipo: "Nota técnica · NF-e/NFC-e modelos 55/65",
+    documento: ["NF-e", "NFC-e"],
+    uf: "Todos",
+    observacoes: [
+      "Cronograma: homologação dos campos e das regras em 25/01/2027. Produção dos campos em 02/02/2027 e das validações em 15/03/2027. A coluna Prazo produção mostra a primeira etapa; a segunda data também consta do resumo.",
+      "XML: CSTIS e cClassTribIS permanecem em IS; os dados de cálculo ficam em IS/gIS, condicionado ao indicador ind_gIS. Esta NT substitui as disposições anteriores da NT 2025.002 especificamente sobre Imposto Seletivo.",
+      "Novos grupos: gInfAlcool (pAlcool e vTotalAlcoolFornecido), gRed (pRedAliqIS e pAliqEfetIS) e gTribRegular. Preenchimento condicionado às tabelas e à operação.",
+      "Tabelas: conferir cClassTribIS e NCMIS, divulgadas no Informe Técnico 2026.004, incluindo vigências e indicadores.",
+      "Obrigatoriedade: UB01-30, rejeição 1013 por ausência de IS para NCM alcançado, está restrita ao modelo 55 e contém exceções. Não exigir indiscriminadamente o grupo em toda NFC-e.",
+      "Leitura das validações: os textos riscados do PDF representam exclusões, inclusive antigas anotações de Implementação Futura. Não tratar essas anotações removidas como adiamento das regras mantidas.",
+      "ACBr: o tópico informa a tarefa ACBR-10534 para adequação, sem comprovar entrega concluída. Acompanhar os componentes e schemas efetivamente disponibilizados antes de liberar.",
+      "Testes da equipe: revisar geração e importação do XML, parâmetros fiscais, cálculos e leitura do IS no DANFE. Separar esta alteração do XML da entrega do DANFE da NT 2026.010. Conferir os cenários aplicáveis antes e depois de cada etapa."
+    ],
+    link: "documentos/nt-2026-013-v1.00-imposto-seletivo.pdf",
+    linkAcbr: "https://www.projetoacbr.com.br/forum/topic/96891-publicada-nota-t%C3%A9cnica-alterando-o-grupo-de-imposto-seletivo-na-nf-e-e-nfc-e-nt-2026013-v100/",
+    vigente: true,
+    urgente: false,
+    entregue: false,
+    dataAnalise: "2026-12-23",
+    prazoHomologacao: "2027-01-25",
+    prazoProducao: "2027-02-02"
+  },
+  {
     id: "nt-2026-010-v1-10",
     descricao: "NT 2026.010 v1.10 - DANFE Reforma Tributária",
     resumo: "Produção em 01/03/2027. Adequar os valores comerciais e o total do DANFE, conforme a NT 2026.010 v1.10 e a orientação atual do ACBr.",
